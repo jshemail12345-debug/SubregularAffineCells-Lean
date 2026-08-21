@@ -1,0 +1,111 @@
+SECTION 4 FORMALIZATION BOUNDARY AUDIT
+=====================================
+
+Scope
+-----
+This note records the boundary of DTypeSection4Integration.MembershipData
+in SubregularAffineCells.lean.  The final Section 4 conclusions are not
+stored as single hypotheses: Proposition 4.9, Theorem 4.10, Theorem 2.3
+(as used for path annihilators), and Corollary 4.11 are reconstructed from
+lower-level interfaces.
+
+Classification convention
+-------------------------
+A = internally kernel-checked arithmetic/combinatorics/logical deduction.
+B = a representation-theoretic formula is supplied, while its downstream
+    numerical consequence is proved in Lean.
+C = a literature-level representation-theoretic theorem is supplied through
+    a semantic interface.
+D = an encoding bridge linking abstract paper objects to the concrete formal
+    objects used in the Lean calculation.
+
+Early Section 4 boundary
+------------------------
+Lemmas 4.1-4.2 are not rebuilt from foundational VOA/minimal-W definitions.
+The twisted-module construction, lower-boundedness, and the interpretation of
+the vacuum as a vector in the lowest Ramond eigenspace remain semantic setup.
+Their needed consequences enter through the abstract vacuum/cyclic-bottom,
+charge, and creation-property interfaces.
+
+Lemma 4.4
+---------
+B/D: vacuum_weight_from_li_twist supplies equation (4.5).
+A: DTypeSection4Concrete.lemma_4_4_premet_shift_from_appendix proves the
+   Appendix-A root-coordinate comparison with (r-1) varpi + eta_1.
+Derived: lemma_4_4_vacuum_weight.
+
+Lemma 4.5
+---------
+B: central_scalar_from_ramond_relation supplies the scalar formula obtained
+   from equations (4.3) and (4.7).
+A: lemma_4_5_central_vacuum_zero proves the final rational cancellation.
+Derived: lemma_4_5_vacuum_central_zero.
+
+Proposition 4.6
+---------------
+B/D: current_charge_range and odd_charge_range expose q in {0,1} and
+     q in {1/2,3/2}.
+C/D: creation properties and the statement that these generator families
+     generate Premet's positive part are semantic interfaces.
+A: positive_generators_annihilate_vacuum checks the inequalities and derives
+   annihilation.
+Derived: proposition_4_6_vacuum_highest_pair combines annihilation with the
+         internally checked highest-pair arithmetic.
+
+Corollary 4.7
+--------------
+C/D: existence of a simple quotient of C*, survival of the vacuum highest
+     line, and Premet uniqueness are supplied.
+A (logical): Lean identifies the simple quotient with mstar and transports the
+             quotient-module property.
+Derived: corollary_4_7_mstar_is_quotient_module.
+
+Lemma 4.8
+---------
+A: cBeta(m)=1/2*m*(m+2), dotReflectM(m)=-m-2, cBeta invariance under dot
+   reflection, equations (4.17)-(4.18), Premet second-parameter invariance,
+   the m=0 specialization, integrality of -2, and s_beta-antidominance are
+   proved directly over Q.
+C: Premet Theorem 1.3, exact Whittaker-Skryabin transport, Premet/MS standard
+   comparison, transport of simple quotients, and the general MS isomorphism
+   criterion are semantic inputs.
+Derived: lemma_4_8_premet_ms_at_zero and
+         lemma_4_8_ms_dot_reflection_at_zero.
+
+Proposition 4.9
+---------------
+C/D: Skryabin/Whittaker annihilator compatibility, inner-conjugation
+     invariance, isomorphic-module annihilator equality, Chen's annihilator
+     theorem, and identification of the -beta highest-weight annihilator with
+     J2 are inputs.
+A: the special Chen hypotheses at m=-2 are checked numerically.
+Derived: proposition_4_9_identification proves AnnSkr(mstar)=J2 by an explicit
+         equality chain.  No MembershipData field states this conclusion.
+
+Theorem 4.10
+------------
+C: quotient_skryabin_containment packages the quotient-Skryabin theorem.
+A (logical): apply it to mstar using Corollary 4.7 and rewrite AnnSkr(mstar)
+             by Proposition 4.9.
+Derived: theorem_4_10_membership proves Icand subset J2.
+
+Theorem 2.3 and Corollary 4.11
+------------------------------
+C: Xu reduced-path left-cell result and Duflo-Joseph annihilator/left-cell
+   implication are inputs.
+D: path-word/annihilator models and the s2 model for J2 are bridges.
+Derived: theorem_2_3_path_annihilator.
+C: zhu_descent is the Zhu-correspondence semantic implication.
+Derived: corollary_4_11_simultaneous_descent combines Theorem 2.3,
+         Theorem 4.10 and Zhu descent.
+Derived: candidateDescent_from_section4 adds vacuum descent and produces the
+         exact CandidateDescent interface consumed by Theorem 6.1.
+
+Bottom line
+-----------
+The strongest accurate claim is not that Section 4 is formalized from the
+foundations of VOAs, finite W-algebras, or Whittaker theory.  Rather, the
+high-level literature theorems are separated into explicit semantic inputs,
+while the rank-one arithmetic, Appendix-A coordinate comparison, scalar
+cancellations, charge inequalities, and the logical assembly of Propositions
+4.6/4.9, Theorem 4.10, Theorem 2.3 and Corollary 4.11 are kernel checked.

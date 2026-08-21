@@ -1,0 +1,52 @@
+SECTION 5 FORMALIZATION BOUNDARY AUDIT
+======================================
+
+Classification used in the report:
+A = internal Lean proof
+B = formula/inequality supplied; downstream deduction kernel-checked
+C = literature-level representation-theoretic theorem/interface
+D = encoding bridge from abstract paper predicate to explicit formal data
+
+Section5ProofData does NOT contain WeightExhaustion / Theorem 5.14.
+Theorem 5.14 is derived by weightExhaustion_from_integrated_theorem_5_14.
+
+1. filteredZhu: C/D
+   External: Poisson surjection, PBW-Zhu identification, X_Q = O_min closure,
+   primitive-ideal/Joseph/orbit geometry.
+   Internal: spectrum containment, zero/minimal variety dichotomy, branch packaging.
+
+2. Zero-orbit branch
+   BZ: D
+   hcoords: C/D (Lemma 5.1-type finite-dimensional restrictions)
+   henergy: B (inequality (5.10)); Proposition 5.4 strict gap is internal
+   hwitness: D
+   hroot: D
+   Proposition 5.5 signed-permutation/root-parity elimination: A
+
+3. Minimal-orbit branch / BM
+   q_in_root_lattice: D
+   centralGapData: B/C (constituent semantics plus original (3.5), (4.7))
+   lemma57IntegralityData: C/D (affine integrality + Lemma 5.6 + cyclic generation)
+   normGap_eq_central_scalar: B (equation (5.13))
+   petukhov_node_classification: C
+   Internal: level-one D_r classification, spinor exclusion, Casimir average bound,
+   elimination of h from (3.5)/(4.7), Proposition 5.8 arithmetic,
+   Lemma 5.9 norm gap, Proposition 5.10 regularity.
+
+4. hnodeBounds / PrimitiveNodeBoundsBridge
+   candidate_ideal_gives_Bmodule: C/D
+   lemma_3_1_bounds: C
+   proposition_5_11_numerics: D semantic identification
+   NOTE: Appendix-A / Proposition 5.11 coordinate formulas themselves are A.
+   The bridge only identifies actual semantic node-module invariants with these formulas.
+   Proposition 5.12 numerical node elimination: A after bridge inputs.
+
+5. leftCellBridge: C/D
+   KL primitive-ideal -> left-cell theorem: C
+   subregular left cell = path words: C
+   path-word-to-mu_i identification: D (with coordinate/path computations formalized elsewhere)
+   Proposition 5.13 logical assembly: A after these inputs.
+
+Conclusion:
+Theorem 5.14 is kernel-checked as an integrated theorem from the explicit boundary above.
+It is not a theorem assumed inside Section5ProofData.

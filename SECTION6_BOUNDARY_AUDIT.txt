@@ -1,0 +1,79 @@
+SECTION 6 / FINAL WRAPPER BOUNDARY AUDIT
+========================================
+
+Classification levels used in the report:
+A = internally kernel-checked calculation or logical deduction
+B = paper formula / structural identity supplied as input, with downstream deduction checked
+C = literature-level representation-theoretic theorem exposed as a semantic interface
+D = encoding bridge connecting semantic paper objects to abstract Lean data
+
+THEOREM 6.1
+-----------
+Internally derived:
+- CandidateDescent is produced from the Section 4 MembershipData package.
+- WeightExhaustion is produced from Section5ProofData via the integrated Theorem 5.14.
+- BlockExhaustion is then produced from WeightExhaustion + FactoringWeightConditions.
+- theorem_6_1 performs the forward/reverse classification logic.
+
+External / semantic boundary:
+- CandidateInAmbientBlock: the vacuum and path modules lie in the ambient block.
+- AmbientParametrization: every ambient-block simple has a finite highest-weight label.
+- FactoringWeightConditions: factoring through Q_ell yields the candidate ideal condition and affine congruence.
+
+THEOREM 6.2 AND THE SIMPLE COUNT
+--------------------------------
+Internally derived:
+- theorem_6_2_from_theorem_6_1 transports the candidate quotient classification.
+- Label ell = Option (Fin ell).
+- label_cardinality proves card(Label ell)=ell+1.
+- simple_objects_equiv_labels constructs an actual equivalence with the subtype of simple vacuum-block objects.
+
+External / semantic boundary:
+- QuotientIsomorphismInput encodes Q_ell ≅ L_{-1}(D_ell) at the module-classification level.
+- PaperData.moduleOfWeight_is_simple is semantic data saying moduleOfWeight(mu) denotes the simple highest-weight module.
+- CandidateLabelsDistinct is an explicit top-level input; the current bundle does not derive pairwise distinctness from explicit highest weights.
+
+THEOREM 6.3
+-----------
+External / semantic boundary:
+- SYZData supplies abstract additive groups K0, Cell, Ambient, and injective ambient embeddings.
+- hK0gen and hCellgen assert that the designated generators generate K0 and Cell.
+- hK0map and hCellmap identify both indexed generator families with the same ambient basis family.
+
+Internally derived:
+- range_eq_CanonicalSpan_of_generated proves the range of each embedding is the canonical additive span.
+- theorem_6_3_final proves equality of the two ranges.
+- commonImageFactorizationAddEquiv constructs an actual additive equivalence K0 ≃+ Cell.
+- theorem_6_3_ambient_compatibility proves compatibility with the two ambient embeddings.
+
+Scope limitation:
+- The verified isomorphism is an additive-group isomorphism. The bundle does not construct or verify affine-Hecke / affine-Weyl module-action equivariance.
+
+COROLLARY 6.4
+--------------
+Internally derived:
+- affineMark and its endpoint/interior values.
+- bCoefficient and substitution of the multiplicity-difference identity under the abstract sums.
+- corollary_6_4_uniform_characters from the supplied character identities.
+
+External / semantic boundary:
+- completed character space and summation operations;
+- BKK character expansion;
+- paired affine-Weyl reindexing;
+- BKK multiplicity-difference formula.
+
+TOP-LEVEL THEOREM 1.1
+---------------------
+DTypeMainTheorem.theorem_1_1 does NOT take CandidateDescent or WeightExhaustion as direct hypotheses.
+It derives them from S4 and S5, then assembles:
+1. the simple-object classification predicate;
+2. a label equivalence and card(Label ell)=ell+1;
+3. an additive-group isomorphism K0 ≃+ Cell.
+
+Remaining top-level semantic inputs visibly include:
+- CandidateInAmbientBlock;
+- AmbientParametrization;
+- FactoringWeightConditions;
+- QuotientIsomorphismInput;
+- CandidateLabelsDistinct;
+- SYZ ambient realization, generation, and generator-image data.
